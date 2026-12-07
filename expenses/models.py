@@ -29,7 +29,7 @@ class Expense(models.Model):
     group = models.ForeignKey(Group, on_delete=models.CASCADE, related_name="expenses")
     description = models.CharField(max_length=200)
     amount = models.DecimalField(max_digits=10, decimal_places=2,validators=[MinValueValidator(Decimal('0.01'))])
-    paid_by = models.ForeignKey(Member, on_delete=models.CASCADE, related_name="expenses_paid")
+    paid_by = models.ForeignKey(Member, on_delete=models.PROTECT, related_name="expenses_paid")
     split_among = models.ManyToManyField(Member, related_name="expenses_shared")
     created_at = models.DateTimeField(auto_now_add=True)
 
