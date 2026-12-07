@@ -2,6 +2,8 @@ from django.db import models
 
 from django.core.validators import MinValueValidator
 from decimal import Decimal
+from django.core.exceptions import ValidationError
+
 
 # Create your models here.
 
@@ -31,5 +33,10 @@ class Expense(models.Model):
     split_among = models.ManyToManyField(Member, related_name="expenses_shared")
     created_at = models.DateTimeField(auto_now_add=True)
 
+
     def __str__(self):
         return f"{self.description} ({self.amount})"
+    def clean(self):
+        if (self.paid_by_id) and (self.paid_by.group!=self.group) :
+            raise ValidationError ("Wrong group. Please reenter correct group")
+
