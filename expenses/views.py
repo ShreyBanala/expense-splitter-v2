@@ -1,6 +1,7 @@
+
 from rest_framework.decorators import action
 from rest_framework.response import Response
-from .balances import get_balances
+from .balances import get_balances, settle_up
 from django.shortcuts import render
 from .models import Group,Member,Expense 
 from .serializers import GroupSerializer, MemberSerializer,ExpenseSerializer
@@ -16,6 +17,11 @@ class GroupViewSet(viewsets.ModelViewSet):
         balances = get_balances(group)
         data = {member.name :str(balance) for member,balance in balances.items()}
         return Response(data)
+    @action (detail=True,methods=["get"])
+    def settle_up(self,request,pk=None):
+        group=self.get_object()
+        payments=settle_up(group)
+        return Response(payments)
 class MemberViewSet(viewsets.ModelViewSet):
     queryset=Member.objects.all()
     serializer_class=MemberSerializer
