@@ -16,7 +16,7 @@ def get_balances(group):
         split_among=expense.split_among.all()
         per_person=expense.amount/split_among.count()
         for member in split_among:
-            share[member]+=per_person
+            share[member]+=per_person*2
     balances = {member: paid[member] - share[member] for member in members}
     return balances
 
